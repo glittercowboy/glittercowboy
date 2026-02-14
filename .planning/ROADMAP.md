@@ -36,6 +36,6 @@
 
 | Phase | Plans | Status | Completed |
 |-------|-------|--------|-----------|
-| 01-foundation | — | pending | — |
+| 01-foundation | A, B, C | planned | — |
 | 02-content | — | pending | — |
 | 03-polish | — | pending | — |
