@@ -1,0 +1,40 @@
+---
+const name = "LEX CHRISTOPHERSON";
+const chars = name.split("");
+---
+
+<section class="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
+  <!-- Ambient glow -->
+  <div
+    data-animate="glow"
+    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-0"
+    style="background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);"
+  >
+  </div>
+
+  <div class="relative z-10 text-center">
+    <h1
+      data-animate="name"
+      class="text-5xl md:text-7xl lg:text-8xl font-heading tracking-tight mb-6 text-text-bright"
+    >
+      {
+        chars.map((char) =>
+          char === " " ? (
+            <span class="char inline-block">&nbsp;</span>
+          ) : (
+            <span class="char inline-block opacity-0">{char}</span>
+          )
+        )
+      }
+    </h1>
+
+    <p
+      data-animate="tagline"
+      class="text-lg md:text-xl text-text/70 font-body tracking-wide opacity-0"
+    >
+      Music Artist <span class="text-accent">·</span> Software Creator <span
+        class="text-accent">·</span
+      > Label Founder
+    </p>
+  </div>
+</section>
