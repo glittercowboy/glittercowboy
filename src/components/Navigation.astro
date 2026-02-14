@@ -1,0 +1,105 @@
+---
+const pathname = Astro.url.pathname;
+
+const links = [
+  { href: "/music", label: "Music" },
+  { href: "/software", label: "Software" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+---
+
+<nav class="fixed top-0 w-full z-50 bg-bg/80 backdrop-blur-md border-b border-surface-light/50">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="font-heading text-lg text-accent hover:text-accent-light tracking-wide">
+      glittercowboy
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-8">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              "text-sm uppercase tracking-widest transition-colors duration-200",
+              pathname === link.href || pathname === `${link.href}/`
+                ? "text-accent"
+                : "text-text/70 hover:text-text-bright",
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button
+      id="mobile-menu-btn"
+      class="md:hidden flex flex-col gap-1.5 p-2"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+    >
+      <span class="block w-6 h-0.5 bg-text transition-all duration-300 origin-center" id="bar1"
+      ></span>
+      <span class="block w-6 h-0.5 bg-text transition-all duration-300" id="bar2"></span>
+      <span class="block w-6 h-0.5 bg-text transition-all duration-300 origin-center" id="bar3"
+      ></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu overlay -->
+  <div
+    id="mobile-menu"
+    class="md:hidden fixed inset-0 top-16 bg-bg/95 backdrop-blur-lg flex flex-col items-center justify-center gap-8 transition-opacity duration-300 opacity-0 pointer-events-none"
+  >
+    {
+      links.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            "text-2xl uppercase tracking-widest transition-colors duration-200",
+            pathname === link.href || pathname === `${link.href}/`
+              ? "text-accent"
+              : "text-text/70 hover:text-text-bright",
+          ]}
+        >
+          {link.label}
+        </a>
+      ))
+    }
+  </div>
+</nav>
+
+<script>
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  const bar1 = document.getElementById("bar1");
+  const bar2 = document.getElementById("bar2");
+  const bar3 = document.getElementById("bar3");
+
+  if (btn && menu && bar1 && bar2 && bar3) {
+    let open = false;
+
+    btn.addEventListener("click", () => {
+      open = !open;
+      btn.setAttribute("aria-expanded", String(open));
+
+      if (open) {
+        menu.classList.remove("opacity-0", "pointer-events-none");
+        menu.classList.add("opacity-100");
+        bar1.style.transform = "rotate(45deg) translateY(4px)";
+        bar2.style.opacity = "0";
+        bar3.style.transform = "rotate(-45deg) translateY(-4px)";
+      } else {
+        menu.classList.add("opacity-0", "pointer-events-none");
+        menu.classList.remove("opacity-100");
+        bar1.style.transform = "";
+        bar2.style.opacity = "";
+        bar3.style.transform = "";
+      }
+    });
+  }
+</script>
